@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+/* Gradient Background */
+body {
+  @apply bg-gradient-to-r from-blue-100 via-white to-blue-200;
+}
+
+/* Root Styling */
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Links */
+a {
+  @apply font-medium text-blue-600 no-underline hover:text-blue-800;
+}
+
+/* Body Layout */
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  @apply flex items-center justify-center;
+}
+
+/* Headings */
+h1 {
+  @apply text-5xl font-extrabold text-gray-800 leading-tight;
+}
+
+/* Buttons */
+button {
+  @apply rounded-xl border border-transparent px-6 py-3 text-lg font-semibold transition 
+         bg-blue-600 text-white shadow-md hover:bg-blue-700 hover:shadow-lg 
+         focus:outline-none focus:ring-4 focus:ring-blue-300;
+}
+
+/* Light Mode */
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  button {
+    @apply bg-blue-500 hover:bg-blue-600;
+  }
+}

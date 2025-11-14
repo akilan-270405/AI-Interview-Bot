@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Interview System - Login</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="login-card">
+            <!-- Header -->
+            <div class="header">
+                <div class="logo">
+                    <span class="logo-icon">🎯</span>
+                </div>
+                <h1>AI Interview System</h1>
+                <p>Select your role and sign in to continue</p>
+            </div>
+
+            <!-- Role Selection -->
+            <div class="role-selection">
+                <h3>Choose Your Role</h3>
+                <div class="role-buttons">
+                    <!-- Student Role -->
+                    <button class="role-btn" data-role="student" onclick="selectRole('student')">
+                        <div class="role-icon">👨‍🎓</div>
+                        <div class="role-info">
+                            <h4>Student</h4>
+                            <p>Access interview rounds and results</p>
+                        </div>
+                    </button>
+
+                    <!-- Staff Role -->
+                    <button class="role-btn" data-role="staff" onclick="selectRole('staff')">
+                        <div class="role-icon">👨‍🏫</div>
+                        <div class="role-info">
+                            <h4>Staff</h4>
+                            <p>Monitor interviews and manage students</p>
+                        </div>
+                    </button>
+
+                    <!-- Admin Role -->
+                    <button class="role-btn" data-role="admin" onclick="selectRole('admin')">
+                        <div class="role-icon">👑</div>
+                        <div class="role-info">
+                            <h4>Admin</h4>
+                            <p>System administration and staff management</p>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Error Message -->
+            <div id="error-message" class="error-message" style="display: none;">
+                <p id="error-text"></p>
+            </div>
+
+            <!-- Login Form -->
+            <form id="login-form" class="login-form" onsubmit="handleLogin(event)">
+                <!-- Username Field -->
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input 
+                        type="text" 
+                        id="username" 
+                        name="username" 
+                        required 
+                        placeholder="Enter your username"
+                        autocomplete="username"
+                    >
+                </div>
+
+                <!-- Password Field -->
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        name="password" 
+                        required 
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                    >
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" id="login-btn" class="login-btn" disabled>
+                    <span id="btn-text">Sign In</span>
+                </button>
+            </form>
+
+            <!-- Sample Credentials Display -->
+            <div id="credentials-display" class="credentials-display" style="display: none;">
+                <h4>Sample Credentials</h4>
+                <div class="credentials-list">
+                    <div class="credential-item">
+                        <span class="credential-role">👨‍🎓 Student:</span>
+                        <span class="credential-text">student01 / student123</span>
+                    </div>
+                    <div class="credential-item">
+                        <span class="credential-role">👨‍🏫 Staff:</span>
+                        <span class="credential-text">staff01 / staff123</span>
+                    </div>
+                    <div class="credential-item">
+                        <span class="credential-role">👑 Admin:</span>
+                        <span class="credential-text">admin01 / admin123</span>
+                    </div>
+                </div>
+                <p class="credentials-note">Click a role above to auto-fill credentials, then click "Sign In"</p>
+            </div>
+
+            <!-- Quick Access Buttons -->
+            <div class="quick-access">
+                <p>Quick access to dashboards:</p>
+                <div class="quick-buttons">
+                    <button class="quick-btn admin-btn" onclick="directAccess('admin')">
+                        👑 Direct Admin Access
+                    </button>
+                    <button class="quick-btn staff-btn" onclick="directAccess('staff')">
+                        👨‍🏫 Direct Staff Access
+                    </button>
+                    <button class="quick-btn student-btn" onclick="directAccess('student')">
+                        👨‍🎓 Direct Student Access
+                    </button>
+                </div>
+            </div>
+
+            <!-- Links -->
+            <div class="links">
+                <a href="#" class="link">Forgot your password?</a>
+                <a href="#" class="link">Don't have an account? Sign up here</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

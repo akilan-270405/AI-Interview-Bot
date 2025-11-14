@@ -1,0 +1,5 @@
+google-cloud-aiplatform
+google-cloud-aiplatform[langchain]
+python-dotenv
+google-cloud-core
+google-auth
